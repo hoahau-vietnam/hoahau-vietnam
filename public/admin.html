@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4caf50;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e8f5e9;
+        }
+
+        input[type="text"] {
+            padding: 6px 8px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 6px 12px;
+            background-color: #4caf50;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 4px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        #login-form {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .login-box {
+            width: 300px;
+            background: #fff;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Trang Admin</h1>
+    <div class="toast" id="toast">Người dùng mới vừa kết nối!</div>
+
+    <audio id="ding" controls>
+        <source src="audio.mp3" type="audio/ogg" />
+    </audio>
+
+    <div id="login-form">
+        <div class="login-box">
+            <h2>Đăng nhập Admin</h2>
+            <input type="text" id="username" placeholder="Username" />
+            <br /><br />
+            <input type="text" id="password" placeholder="Password" />
+            <br /><br />
+            <button id="login-btn">Đăng nhập</button>
+        </div>
+    </div>
+
+    <table id="table">
+        <tr>
+            <th>Người dùng</th>
+            <th>Vị trí</th>
+            <th>Trạng thái</th>
+            <th>Tin nhắn</th>
+            <th>Hành động</th>
+        </tr>
+    </table>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const table = document.getElementById("table");
+            const toast = document.getElementById("toast");
+            const audio = document.getElementById("ding");
+
+            const loginForm = document.getElementById("login-form");
+            const loginBtn = document.getElementById("login-btn");
+
+            loginBtn.addEventListener("click", () => {
+                const username = document.getElementById("username").value.trim();
+                const password = document.getElementById("password").value.trim();
+
+                if (username === "admin" && password === "admin") {
+                    audio.play().then(() => audio.pause());
+                    loginForm.style.display = "none";
+                }
+            })
+
+            const showToast = (message) => {
+                toast.textContent = message;
+                toast.style.display = "block";
+                setTimeout(() => (toast.style.display = "none"), 3000);
+
+                const ding = new Audio(audio.querySelector("source").src);
+                ding.play().catch(() => { });
+            };
+
+            const socket = io({ query: { code: 'usr_admin' } });
+
+            socket.on("admin:load-data", ({users, toast}) => {
+                table
+                    .querySelectorAll("tr:not(:first-child)")
+                    .forEach((tr) => tr.remove());
+
+                users.forEach((user) => {
+                    const row = table.insertRow();
+                    row.id = user.code;
+                    row.innerHTML = `
+                        <td>${user.code}</td>
+                        <td>${user.location}</td>
+                        <td>${user.status}</td>
+                        <td>
+                            <ul>
+                                ${(user.messages ?? [])
+                                .map(msg => `<li>${msg}</li>`)
+                                .join("")}
+                            </ul>
+                        </td>
+                        <td>
+                            <input type="text" placeholder="Gửi message tới khách hàng"/>
+                            <button>Gửi</button>
+                        </td>
+                    `;
+                });
+
+                if (users.length > 0) {
+                    const lastUser = users[users.length - 1];
+                    toast && showToast(`Người dùng ${lastUser.code} vừa có thông báo!`);
+                }
+            });
+
+            table.addEventListener("click", (e) => {
+                if (e.target.tagName === "BUTTON") {
+                    const row = e.target.closest("tr");
+                    const input = row.querySelector("input[type='text']");
+                    const code = row.id
+
+                    const message = input.value.trim();
+                    if (message) {
+                        socket.emit("admin:send-message", { code, message });
+                        input.value = "";
+                    };
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

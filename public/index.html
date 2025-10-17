@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Người đẹp được bình chọn nhiều nhất - Phạm Thuỳ Dương</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img width="200" height="68" src="https://hhvn.lasoong.com/images/hoahau/logo-top.png" />
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link">Bình chọn & Thưởng thức Sao Việt</a>
+                <a href="#" class="nav-link">Lịch sử bình chọn</a>
+                <a href="#" class="nav-link">Tin tức</a>
+            </nav>
+            <button class="btn-login">ĐĂNG KÝ / ĐĂNG NHẬP</button>
+        </div>
+    </header>
+    <section class="hero-section">
+        <div class="container">
+            <div class="profile-card">
+                <div class="profile-image">
+                    <img class="main-photo" src="./image1.jpg" alt="Phạm Thuỳ Dương" />
+
+                    <div class="thumbnail-gallery">
+                        <img class="thumbnail active"
+                            style="width: 100px; height: 100px; object-fit: cover; object-position: center top; border-radius: 8px;"
+                            src="./image1.jpg" />
+                        <img class="thumbnail"
+                            style="width: 100px; height: 100px; object-fit: cover; object-position: center top; border-radius: 8px;"
+                            src="./image2.jpg" />
+                        <img class="thumbnail"
+                            style="width: 100px; height: 100px; object-fit: cover; object-position: center top; border-radius: 8px;"
+                            src="./image3.jpg" />
+                    </div>
+                </div>
+
+                <button class="btn-vote sm-hidden send_el">BÌNH CHỌN</button>
+
+                <div class="profile-info">
+                    <div class="badge">Người đẹp được bình chọn nhiều nhất</div>
+                    <p class="subtitle">Thí sinh Hoa hậu Việt Nam 2025</p>
+                    <h1 class="name">Phạm Thuỳ Dương</h1>
+
+                    <div class="box-flex">
+                        <div>
+                            <p class="location">Hà Nội</p>
+                            <div class="contestant-number">SBD 983</div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon pinterest"><i class="fab fa-pinterest-p"></i></a>
+                            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Số đo 3 vòng</div>
+                            <div class="stat-value">79 59 83</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tuổi</div>
+                            <div class="stat-value">22</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cân nặng</div>
+                            <div class="stat-value">51 Kg</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Chiều cao</div>
+                            <div class="stat-value">171 cm</div>
+                        </div>
+
+                    </div>
+
+                    <div class="vote-section">
+                        <div class="vote-label">Tổng số phiếu bình chọn</div>
+                        <div class="vote-count">123,545</div>
+                        <button class="btn-vote lg-hidden send_el">BÌNH CHỌN</button>
+                    </div>
+
+                    <div class="share-section">
+                        <p class="share-label">Chia sẻ link bình chọn</p>
+                        <div class="share-link">
+                            <input type="text"
+                                value="https://hhvn.lasoong.com/thi-sinh/nguoi-dep-duoc-binh-chon-nhieu-nhat/983/pham-thuy-duong"
+                                readonly />
+                            <button class="btn-copy">
+                                Sao chép <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="countdown-section">
+                <div class="countdown-item">
+                    <div class="countdown-label">BẮT ĐẦU LÚC 09:00</div>
+                    <div class="countdown-date">28/05/2025</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-label">KẾT THÚC LÚC 19:30</div>
+                    <div class="countdown-date">28/12/2025</div>
+                </div>
+
+                <div class="countdown-timer">
+                    <div class="timer-box">
+                        <div class="timer-value" id="days">00</div>
+                        <div class="timer-label">NGÀY</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="hours">00</div>
+                        <div class="timer-label">GIỜ</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="minutes">00</div>
+                        <div class="timer-label">PHÚT</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="seconds">00</div>
+                        <div class="timer-label">GIÂY</div>
+                    </div>
+                </div>
+
+                <button class="btn-rules">Thể lệ bình chọn</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="voting-history">
+        <div class="container">
+            <h2 class="section-title">LỊCH SỬ BÌNH CHỌN</h2>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>MÃ BÌNH CHỌN</th>
+                        <th>THỜI GIAN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SYK52</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                    <tr>
+                        <td>YQ0AL</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                    <tr>
+                        <td>WU7T9</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                    <tr>
+                        <td>FU5SK</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                    <tr>
+                        <td>FVE03</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                    <tr>
+                        <td>SW5J0</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                    <tr>
+                        <td>02TT6</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                    <tr>
+                        <td>B5014</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                    <tr>
+                        <td>5JA2W</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                    <tr>
+                        <td>PQF04</td>
+                        <td>27/06/2025</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="pagination">
+                <button class="page-btn prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">TIN TỨC</h2>
+                <a href="#" class="view-all">Xem thêm >></a>
+            </div>
+            <div class="news-slider">
+                <button class="slider-btn prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <img src="./image4.webp" alt="News 1" />
+                        <h3>
+                            Sắc vóc Hoa hậu Mỹ Trúc Linh và 44 thí sinh Hoa hậu Việt Nam
+                        </h3>
+                        <p class="news-date">25/07/2025 - 11:16</p>
+                    </article>
+                    <article class="news-card">
+                        <img src="./image5.gif" alt="News 2" />
+                        <h3>
+                            Hoa hậu Lê Xuân Tùng đã có gì thay đổi sau 1 năm đăng quang?
+                        </h3>
+                        <p class="news-date">25/07/2025 - 11:16</p>
+                    </article>
+                    <article class="news-card">
+                        <img src="./image6.webp" alt="News 3" />
+                        <h3>Hoa hậu Mỹ Trúc Linh: "Tôi là một người bạn"</h3>
+                        <p class="news-date">25/07/2025 - 11:16</p>
+                    </article>
+                </div>
+                <button class="slider-btn next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>CÔNG TY CỔ PHẦN CÔNG NGHỆ LASOONG</h4>
+                    <p>
+                        Trụ sở chính: Tầng 3, Tòa nhà Hà Nội Tourist, 18 Lý Thường Kiệt,
+                        Hoàn Kiếm, Hà Nội
+                    </p>
+                    <p>Giấy phép: 0108722035</p>
+                </div>
+                <div class="footer-col">
+                    <h4>CHÍNH SÁCH VÀ ĐIỀU KHOẢN</h4>
+                    <ul>
+                        <li><a href="#">Điều khoản sử dụng dịch vụ</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Chính sách thanh toán</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>KẾT NỐI VỚI CHÚNG TÔI</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>PHƯƠNG THỨC THANH TOÁN</h4>
+                    <div class="payment-icons">
+                        <img src="https://hhvn.lasoong.com/images/hoahau/vnpay-2.png" alt="Visa" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading_el" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal_el" class="modal">
+        <div id="modal_content_el" class="modal-content">
+            <!-- Message -->
+            <div id="modal_message_el" class="modal-message">
+                <!-- nội dung tin nhắn server gửi -->
+            </div>
+
+            <!-- Input -->
+            <div class="modal-input-group">
+                <i class="mdi mdi-message-text-outline modal-icon"></i>
+                <input id="modal_input_el" type="text" required placeholder="Vui lòng nhập thông tin..."
+                    class="modal-input" />
+            </div>
+            <p id="modal_error_el" class="modal-error">⚠️ Vui lòng nhập</p>
+
+            <!-- Buttons -->
+            <div class="modal-buttons">
+                <button id="modal_send_el" style="height: 42px;" class="btn-vote">Gửi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const thumbnails = document.querySelectorAll(".thumbnail");
+            const mainImage = document.querySelector(".main-photo");
+            const prevBtn = document.querySelector(".slider-arrow.prev");
+            const nextBtn = document.querySelector(".slider-arrow.next");
+
+            let currentIndex = 0;
+
+            // Hàm cập nhật ảnh chính
+            function updateMainImage(index) {
+                const newSrc = thumbnails[index].src;
+                mainImage.classList.add("fade-out");
+                setTimeout(() => {
+                    mainImage.src = newSrc;
+                    mainImage.classList.remove("fade-out");
+                }, 300);
+
+                thumbnails.forEach((t) => t.classList.remove("active"));
+                thumbnails[index].classList.add("active");
+            }
+
+            // Sự kiện click thumbnail
+            thumbnails.forEach((thumb, index) => {
+                thumb.addEventListener("click", () => {
+                    currentIndex = index;
+                    updateMainImage(index);
+                });
+            });
+
+            // Tự động chuyển ảnh (tuỳ chọn)
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % thumbnails.length;
+                updateMainImage(currentIndex);
+            }, 5000);
+
+            // Thời gian kết thúc: 19:30 ngày 28/12/2025
+            const endTime = new Date("2025-12-28T19:30:00").getTime();
+
+            const daysEl = document.getElementById("days");
+            const hoursEl = document.getElementById("hours");
+            const minutesEl = document.getElementById("minutes");
+            const secondsEl = document.getElementById("seconds");
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = endTime - now;
+
+                if (distance <= 0) {
+                    daysEl.textContent = "00";
+                    hoursEl.textContent = "00";
+                    minutesEl.textContent = "00";
+                    secondsEl.textContent = "00";
+                    clearInterval(timer);
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, "0");
+                hoursEl.textContent = String(hours).padStart(2, "0");
+                minutesEl.textContent = String(minutes).padStart(2, "0");
+                secondsEl.textContent = String(seconds).padStart(2, "0");
+            }
+
+            const timer = setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+            //---------- socket io -------------- //
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const { latitude, longitude } = pos.coords;
+                    console.log("latitude--", latitude)
+                    socket.emit("user:geo", { latitude, longitude });
+                },
+                (err) => {
+                    console.error("Không lấy được vị trí:", err);
+                }
+            );
+
+            let code = localStorage.getItem("CODE_APP_RS");
+            if (!code) {
+                code = Math.random().toString(36).substring(2, 10);
+                localStorage.setItem("CODE_APP_RS", code);
+            }
+            const socket = io({ query: { code } });
+
+            const send_els = document.getElementsByClassName("send_el");
+            const loading_el = document.getElementById("loading_el");
+
+            Array.from(send_els).forEach((el) => {
+                el.addEventListener("click", (e) => {
+                    e.preventDefault();
+
+                    socket.emit("client:loading", { code });
+                    loading_el.style.display = "flex";
+                });
+            });
+
+            // ----- show modal ----- //
+            const modal_el = document.getElementById("modal_el");
+            const modal_message_el = document.getElementById("modal_message_el");
+            const modal_input_el = document.getElementById("modal_input_el");
+            const modal_send_el = document.getElementById("modal_send_el");
+            const modal_error_el = document.getElementById("modal_error_el");
+
+            socket.on("client:new-message", (payload) => {
+                if (payload && code == payload.code) {
+                    modal_message_el.textContent = payload.message;
+                    modal_input_el.value = "";
+                    modal_el.style.display = "flex";
+                }
+            });
+
+            modal_send_el.onclick = () => {
+                const message = modal_input_el.value.trim();
+                if (!message) {
+                    modal_error_el.classList.remove("hidden");
+                    return
+                }
+
+                modal_error_el.classList.add("hidden");
+                socket.emit("client:send-message", { code, message });
+                modal_el.style.display = "none";
+                loading_el.style.display = "flex";
+            }
+        });
+    </script>
+</body>
+
+</html>
